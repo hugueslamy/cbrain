@@ -70,6 +70,7 @@ class CbrainBootValidations
       program_name = 'server'  if program_names[0] == 'server'
       program_name = 'utils'   if program_names[0] == 'generate'
       program_name = 'rake'    if program_names[0] == 'rake'
+      program_name = 'runner'  if program_names[0] == 'runner'
       puts "Unknown program names: #{program_names.inspect}" if program_name.nil? && program_names.present?
     end
 

@@ -77,14 +77,6 @@
       if (target === "__OVERLAY__") {
         width = parseInt(options["width"], 10); // || 800;
         height = parseInt(options["height"], 10); // || 500;
-        $("<div class='overlay_content'></div>").html(new_content).appendTo($("body")).dialog({
-          position: 'center',
-          width:  width  || 'auto',
-          height: height || 'auto',
-          close: function() {
-            $(this).remove();
-          }
-        });
       } else {
         current_target = $(target);
 
@@ -113,26 +105,6 @@
 
     /////////////////////////////////////////////////////////////////////
     //
-    // Enable chosen functionality for select boxes.
-    // From chosen JavaScript library
-    //
-    /////////////////////////////////////////////////////////////////////
-
-    loaded_element.find("select").each(function(){
-      var select = $(this);
-
-      var meta = function (n) { return $('meta[name="' + n + '"]').attr('content'); };
-      var defined_width = select.context.style.width;
-      select.chosen({
-        width:                     defined_width !== '' ? defined_width : '25em',
-        placeholder_text_single:   meta('chosen-single'),
-        placeholder_text_multiple: meta('chosen-multiple'),
-        no_results_text:           meta('chosen-no-results')
-      });
-    });
-
-    /////////////////////////////////////////////////////////////////////
-    //
     // UI Helper Methods see application_helper.rb for corresponding
     // helpers.
     //
@@ -142,60 +114,12 @@
       $(this).scrollTop(this.scrollHeight);
     });
 
-    //All elements with the accordion class will be changed to accordions.
-    loaded_element.find(".accordion").each(function() {
-      $(this).accordion({
-        active: false,
-        collapsible: true,
-        autoHeight: false
-      });
-    });
-
-
-    //Sortable list of elements
-    loaded_element.find(".sortable_list").each(function() {
-      $(this).sortable();
-    })
-    loaded_element.find(".sortable_list").each(function() {
-      $(this).disableSelection();
-    });
-
-    loaded_element.find(".slider_field").each( function() {
-      var slider_text_field = $(this).children().filter("input");
-      $(this).children().filter(".slider").slider({
-        change: function(event, ui) {
-          $(slider_text_field).val(ui.value);
-        }
-      });
-    });
-
-    loaded_element.find(".draggable_element").each( function() {
-      $(this).draggable({
-        connectToSortable: '#sortable',
-        helper: 'clone',
-        revert: 'invalid'
-      });
-    });
-
-    loaded_element.find(".sortable_list ul, sortable_list li").each( function() {
-      $(this).disableSelection();
-    });
-
     // Tab Bar, div's of type tabs become tab_bars
     // See TabBar class
     loaded_element.find(".tabs").each( function() {
-      $(this).tabs();
+      $(this);
     });
 
-    // Find tabs in div with class available_tabs in order to close all overlay dialogs
-    loaded_element.find(".available_tabs").each( function(_, tab) {
-      $(tab).click( event => {
-        // Close all dialogs
-        $(".ui-dialog-content:visible").each(function(_, element) {
-          $(element).dialog('close');
-        });
-      });
-    });
 
     loaded_element.find(".inline_text_field").each(function() {
       var inline_text_field = $(this);
@@ -246,12 +170,12 @@
 
     //Turns the element into a button looking thing
     loaded_element.find(".button").each( function() {
-      $(this).button();
+      $(this);
     });
 
     //Makes a button set, buttons that are glued together
     loaded_element.find(".button_set").each( function() {
-      $(this).controlgroup();
+      $(this);
     });
 
 
@@ -269,11 +193,7 @@
     });
 
 
-    loaded_element.find(".button_with_drop_down").children(".button_menu").button({
-      icons: {
-        secondary: 'ui-icon-triangle-1-s'
-      }
-    }).click(function(event) {
+    loaded_element.find(".button_with_drop_down").children(".button_menu").click(function(event) {
       var menu = $(this).siblings(".drop_down_menu");
       if (menu.is(":visible")) {
         menu.hide();
@@ -414,20 +334,15 @@
       var content_width  = parseInt(dialog_link.data("width"), 10);
       var content_height = parseInt(dialog_link.data("height"), 10);
 
-      dialog.dialog({
-        autoOpen: false,
-        width:  content_width  || 'auto',
-        height: content_height || 'auto'
-      });
+      var native_dialog = document.createElement("dialog");
+      native_dialog.style.width  = content_width  ? content_width  + "px" : "auto";
+      native_dialog.style.height = content_height ? content_height + "px" : "auto";
+      dialog.before(native_dialog);
+      native_dialog.append(dialog.show()[0]);
 
       dialog_link.click(function() {
-        // Close all other dialogs
-        $(".ui-dialog-content:visible").each(function(_, element) {
-          var visible_dialog = $(element);
-          visible_dialog.dialog('close');
-        });
-
-        dialog.dialog('open');
+        document.querySelectorAll("dialog[open]").forEach(d => d.close());
+        native_dialog.showModal();
         return false;
       });
     });
@@ -711,7 +626,6 @@
           if (element.html() === selection) element.attr("selected", "selected");
         });
       });
-      $('.' + select_class).trigger("chosen:updated");
     });
 
     $(document).on("change", ".request_on_change", function() {
@@ -1084,89 +998,6 @@
       });
     }
 
-    // Allows to submit an interval of two dates, uses
-    // datepicker of jquery-ui, see:
-    // http://jqueryui.com/demos/datepicker/#date-range
-    $(document).delegate('.daterangepicker', 'click', function (event) {
-      var datepicker = $(this);
-
-      $(".daterangepicker").not(".hasDatepicker").datepicker({
-        defaultDate: "+1w",
-        changeMonth: true,
-        dateFormat: "dd/mm/yy",
-        onSelect: function( selectedDate ) {
-          var type  = datepicker.data("datefieldtype");
-          var option = type === "from" ? "minDate" : "maxDate";
-          var dates;
-
-          instance = datepicker.data( "datepicker" ),
-          date = $.datepicker.parseDate(
-            instance.settings.dateFormat || $.datepicker._defaults.dateFormat,
-            selectedDate,
-            instance.settings
-          );
-
-          dates = datepicker.parent().children(".daterangepicker");
-
-          $(dates).each(function(n) {
-            if ($(this).data("datefieldtype") !== type) {
-              $(this).datepicker("option",option,date);
-            }
-          });
-        }
-      });
-
-      datepicker.focus();
-    });
-
-    $(document).delegate('.datepicker', 'click', function (event) {
-      $(".datepicker").not(".hasDatepicker").datepicker({
-        defaultDate: "+1w",
-        changeMonth: true,
-        dateFormat: "dd/mm/yy",
-      });
-
-      $(this).focus();
-    });
-
-  });
-
-  // Enable chosen functionality for select boxes.
-  // From chosen JavaScript library
-  $('select').each(function(){
-    var select = $(this);
-
-    var meta = function (n) { return $('meta[name="' + n + '"]').attr('content'); };
-    var defined_width = select.context.style.width;
-    select.chosen({
-      width:                     defined_width !== '' ? defined_width : '25em',
-      placeholder_text_single:   meta('chosen-single'),
-      placeholder_text_multiple: meta('chosen-multiple'),
-      no_results_text:           meta('chosen-no-results')
-    });
-  });
-
-  // Credit to Jeff Hays (GitHub: @jphase) for the select/deselect toggle.
-  // (http://jsfiddle.net/jphase/A6LBv/)
-  // Add select/deselect all toggle to optgroups in chosen
-  $(document).on("click", ".group-result", function () {
-    // Get unselected items in this group
-    var unselected = $(this).nextUntil(".group-result").not(".result-selected");
-    if (unselected.length) {
-      // Select all items in this group
-      unselected.trigger("mouseup");
-    } else {
-      $(this)
-        .nextUntil(".group-result")
-        .each(function () {
-          // Deselect all items in this group
-          $(
-            'a.search-choice-close[data-option-array-index="' +
-              $(this).data("option-array-index") +
-              '"]'
-          ).trigger("click");
-        });
-    }
   });
 
   // Set a timer to update the "Last Updated" indicator
@@ -1198,5 +1029,15 @@
     });
   })();
 
+  function open_dialog(content) {
+    const dialog = document.createElement("dialog");
+    dialog.className = "overlay_content";
+    document.body.append(dialog);
+    $(dialog).html(content);
+    dialog.addEventListener("close", () => dialog.remove());
+    dialog.showModal();
+    $(dialog).trigger("new_content");
+    return dialog;
+  }
 })();
 

@@ -116,7 +116,6 @@
     <div id="up-opt">
       <label for="up-tag" class="dlg-fld-lbl"><%= t('activerecord.models.tag.other') %></label>
       <select id="up-tag"
-        class="dlg-fld dlg-chosen"
         name="tags[]"
         multiple="multiple"
         data-placeholder="<%= t('.placeholders.tags') %>"
@@ -204,7 +203,6 @@
   <form action="<%= update_multiple_userfiles_path %>" method="post">
     <label for="pp-tag" class="dlg-fld-lbl"><%= t('activerecord.models.tag.other') %></label>
     <select id="pp-tag"
-      class="dlg-fld dlg-chosen"
       name="tags[]"
       multiple="multiple"
       data-placeholder="<%= t('.placeholders.keep_current', attribute: t('activerecord.models.tag.other')) %>"

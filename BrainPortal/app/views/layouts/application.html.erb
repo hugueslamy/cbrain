@@ -21,7 +21,7 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 -%>
-<html lang="<%= locale.to_s %>">
+<html lang="<%= locale.to_s %>" data-bs-theme="light">
 
   <head>
     <title><%= RemoteResource.current_resource.name.presence || "CBRAIN" %><%= yield :title %></title>
@@ -41,21 +41,15 @@
     %>
     <%= id_csrf_meta_tag.html_safe %>
 
-    <meta name="chosen-add-tag"    content="<%= t('chosen.add_tag')    %>">
-    <meta name="chosen-single"     content="<%= t('chosen.single')     %>">
-    <meta name="chosen-multiple"   content="<%= t('chosen.multiple')   %>">
-    <meta name="chosen-no-results" content="<%= t('chosen.no_results') %>">
-
-    <%= stylesheet_link_tag  "cbrain",        :media => "all" %>
-    <%= stylesheet_link_tag  "dynamic-table", :media => "all" %>
-    <%= stylesheet_link_tag  "jquery-ui",     :media => "all" %>
-    <%= stylesheet_link_tag  "chosen_1.8.7",  :media => "all" %>
+    <%= stylesheet_link_tag "bootstrap",     :media => "all" %>
+    <%= stylesheet_link_tag "cbrain",        :media => "all" %>
+    <%= stylesheet_link_tag "dynamic-table", :media => "all" %>
 
     <%= javascript_include_tag "jquery"      %>
-    <%= javascript_include_tag "jquery-ui"   %>
     <%= javascript_include_tag "jquery.form" %>
     <%= javascript_include_tag "jquery_ujs"  %>
 
+    <%= javascript_importmap_tags %>
     <%= yield :head %>
   </head>
 
@@ -72,7 +66,6 @@
 
     <!-- Scripts loaded after main content -->
 
-    <%= javascript_include_tag "chosen_1.8.7.jquery.min" %>
     <%= javascript_include_tag "cbrain" %>
     <%= javascript_include_tag "dynamic-table" %>
     <%= yield :scripts %>
