@@ -41,9 +41,10 @@
     %>
     <%= id_csrf_meta_tag.html_safe %>
 
-    <%= stylesheet_link_tag "bootstrap",     :media => "all" %>
-    <%= stylesheet_link_tag "cbrain",        :media => "all" %>
-    <%= stylesheet_link_tag "dynamic-table", :media => "all" %>
+    <%= stylesheet_link_tag "bootstrap",     media: 'all' %>
+    <%= stylesheet_link_tag "cbrain",        media: 'all' %>
+    <%= stylesheet_link_tag "dynamic-table", media: 'all' %>
+    <%= stylesheet_link_tag "theme.css",     media: 'all' %>
 
     <%= javascript_include_tag "jquery"      %>
     <%= javascript_include_tag "jquery.form" %>
@@ -53,7 +54,7 @@
     <%= yield :head %>
   </head>
 
-  <body id="cbrain">
+  <body id="cbrain" class="<%= 'modern' unless current_user %>">
 
     <%= render :partial => 'layouts/loading_feedback' %>
 

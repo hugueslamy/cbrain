@@ -67,15 +67,18 @@
           <%= t('.tooltips.email_support_html', email: support_email) %>
         <% end %>
       <% end %>
+    <% else %>
+      <header class="app-header d-flex justify-content-between align-items-center px-7">
+        <%= link_to "cbrain", "/login", class: "brand active fs-xl fw-semibold" %>
+        <nav class="d-flex gap-3">
+          <% %w[en fr].each_with_index do |code, i| %>
+            <% if i > 0 %><span class="fg-2">/</span><% end %>
+            <%= link_to code.upcase, url_for(locale: code),
+                  class: ("active" if I18n.locale.to_s == code) %>
+          <% end %>
+        </nav>
+      </header>
     <% end %>
-    <%= t('.labels.revision', rev: CBRAIN::CBRAIN_StartTime_Revision) %>
-    <% if current_user.present? && current_user.has_role?(:admin_user) %>
-      <%= t('.labels.branch', name: git_branch) %>
-    <% end %>
-    <div>
-      <%= link_to "EN", url_for(locale: 'en') %> /
-      <%= link_to "FR", url_for(locale: 'fr') %>
-    </div>
   </span>
 
   <span class="loggedas">

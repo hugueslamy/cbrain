@@ -36,7 +36,7 @@
 
 /* Main BODY of the HTML document */
 
-body {
+body:where(:not(.modern)) {
   background: white;
   color: #484848;
   font-family: Verdana, sans-serif;
@@ -54,11 +54,11 @@ body {
 /* % Heading formats */
 /* % ######################################################### */
 
-h1, h2, h3, h4 {
+:where(body:not(.modern)) :is(h1, h2, h3, h4) {
     font-family: "Trebuchet MS", Verdana, sans-serif;
 }
 
-h1 {
+:where(body:not(.modern)) h1 {
   margin-top: 5px;
   margin-bottom: 5px;
   margin-left: 2px;
@@ -622,7 +622,7 @@ dd {
 /* % General Links formatting */
 /* % ######################################################### */
 
-a {
+:where(body:not(.modern)) a {
   color: #000;
   text-decoration: underline;
 }
@@ -1106,7 +1106,7 @@ pre {
   color: #fff;
 }
 
-#main-menu li a:hover, a:active {
+#main-menu li a:hover, :where(body:not(.modern)) a:active {
   background: #ffffff none repeat scroll 0 0;
   color: #555555;
 }

@@ -26,7 +26,16 @@
 <!-- PARTIAL: FOOTER SECTION -->
 <!-- *********************** -->
 
-<div class="footer">
-  <%= link_to t('.powered_by', name: "CBRAIN"), "https://github.com/aces/cbrain", :target => '_blank' %> &nbsp; <%= link_to t('.credits'), "/credits" %>
-</div>
-
+<footer class="d-flex justify-content-between align-items-center py-3 px-9 border-top bg-1 fs-sm">
+  <span>
+    <%= link_to t('.powered_by', name: "CBRAIN"), "https://github.com/aces/cbrain", target: '_blank', class: "text-decoration-none" %>
+    &bull;
+    <%= link_to t('.credits'), "/credits", class: "text-decoration-none" %>
+  </span>
+  <span>
+    <%= "©2008-#{Date.today.year} • #{t('.all_rights_reserved')}" %>
+  </span>
+  <span title: <%= "#{Rails.application.config.commit_sha}" %> >
+    <%= t('.version') %> <%= Rails.application.config.commit_sha.nil? ? 'Development' : truncate(Rails.application.config.commit_sha, length: 8) %>
+  </span>
+</footer>
